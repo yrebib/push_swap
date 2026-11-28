@@ -66,7 +66,15 @@ int		ft_part_b(t_stack **a, t_stack **b, int size);
 int 	stack_is_sort(t_stack *a);
 int 	ft_pivot(t_stack *a, int len);
 
-
+void    chunk_sort(t_stack **a, t_stack **b);
+void    sort_in_b(t_stack **a, t_stack **b, int chunk_size);
+void	sort_in_a(t_stack **a, t_stack **b, int chunk_size);
+int max_in_range(t_stack *b, int range);
+void    chunk_a(t_stack **a, t_stack **b, int chunk_size);
+int in_tab(int *tab, int size, int nbr);
+int *the_small_chunk(t_stack **a, int chunk_size);
+int the_next_min(t_stack *a, long prev_min);
+int ft_almost_sqrt(int nbr);
 // void    nlognsort(t_stack **a, t_stack **b);
 // void    adptsort(t_stack **a, t_stack **b)
 
