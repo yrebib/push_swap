@@ -23,8 +23,8 @@ static int ft_mode(char *str1, char *str2, int *i)
          return (2 + bench);
     if (!ft_strncmp("--complex", str2, 9) && !str2[9])
          return (3 + bench);
-    // if (!ft_strncmp("--adaptive", str2, 10) && !str2[10])
-    //     return (4 + bench);
+    if (!ft_strncmp("--adaptive", str2, 10) && !str2[10])
+        return (4 + bench);
     else
     {
         *i -= 1;
@@ -40,8 +40,8 @@ static void    execut_mode(t_stack **a, t_stack **b, int mode)
          chunk_sort(a, b);
     else if (mode == 3)
         quick_sort_a(a, b, stack_len(*a));
-    // else if (mode == 4)
-    //     adptsort(a, b);
+    else if (mode == 4)
+        adptsort(a, b);
     else
     {
     //     ft_bench();
@@ -51,8 +51,8 @@ static void    execut_mode(t_stack **a, t_stack **b, int mode)
             chunk_sort(a, b);
         else if (mode == 7)
             quick_sort_a(a, b, stack_len(*a));
-    //     else if (mode == 8)
-    //         adptsort(a, b);
+        else if (mode == 8)
+            adptsort(a, b);
     }
 }
 
@@ -118,5 +118,8 @@ int  main(int ac, char *av[])
         return (0);
     if (has_dubs(a))
         return (free_stack(&a),  ft_printf("3Error\n"), 0);
-    return (execut_mode(&a, &b, mode), 0);
+    execut_mode(&a, &b, mode);
+    // ft_print_list(a);
+    printf(">>>>>>>>>>>>>is sorted = %d\n", is_sorted(a));
+    return (0);
 }
