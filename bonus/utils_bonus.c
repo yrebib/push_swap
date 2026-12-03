@@ -1,0 +1,57 @@
+#include "checker_bonus.h"
+
+char	*ft_read_input(void)
+{
+	int		i;
+	char	*line;
+	int		flag;
+
+	i = 0;
+	line = malloc(10);
+	while(i < 9)
+	{	
+		flag = read(0, line + i, 1);
+		if (flag != 1)
+		{
+			free (line);
+			return (NULL);
+		}
+		if (line[i] == '\n')
+			break ;
+		i++;
+	}
+	line[i] = '\0';
+	return (line);
+}
+
+void	ft_free_all(t_node **a, t_node **b)
+{
+	ft_clear_stack(a);
+	ft_clear_stack(b);
+}
+
+void	ft_error(t_node **a, t_node **b)
+{
+	ft_free_all(a, b);
+	write(2, "Error\n", 6);
+	exit(EXIT_FAILURE);
+}
+
+void	ft_exit_error(t_node **a, t_node **b)
+{
+	ft_free_all(a, b);
+	exit(EXIT_FAILURE);
+}
+
+int	ft_is_sorted(t_node *a)
+{
+	if (!a)
+		return (1);
+	while (a->next)
+	{
+		if (a->val > a->next->val)
+			return (0);
+		a = a->next;
+	}
+	return (1);
+}
